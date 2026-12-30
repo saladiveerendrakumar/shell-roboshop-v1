@@ -26,9 +26,6 @@ validate(){
     fi
 }
 
-#above script is for setting up the colors
-
-#actual script starts from here by coping the mongodb repo 
 
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
@@ -40,7 +37,7 @@ systemctl enable mongod &>> $logs_file
 systemctl start mongod &>> $logs_file
 validate $? "Enable and start MongoDB"
 
-sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mongod.conf   
+sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mongod.conf
 validate $? "Updating remote connections to MongoDB"
 
 systemctl restart mongod
